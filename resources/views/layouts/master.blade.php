@@ -44,8 +44,8 @@
         <h1>Shamim's Tech Blog 🚀</h1>
     </header>
     <nav>
-        <a href="{{ url('/') }}">Home</a>
-        <a href="{{ url('/about') }}">About</a>
+        <a href="{{ route('home') }}">Home</a>
+        <a href="{{ route('about') }}">About</a>
     </nav>
 
     <div class="container">

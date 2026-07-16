@@ -1,19 +1,25 @@
 @extends('layouts.master')
 
-@section('blog_posts')
-    
-    <div class="card">
-        <h2>Getting Started with Git & GitHub</h2>
-        <div class="date">Posted on July 16, 2026 by Shamim</div>
-        <p>Git is a powerful version control system that acts like a time machine for your code. In this post, we explore how to initialize repositories, make commits, and push code to GitHub successfully.</p>
-        <a href="#" class="btn">Read More</a>
-    </div>
 
-    <div class="card">
-        <h2>Mastering Laravel Template Slicing</h2>
-        <div class="date">Posted on July 15, 2026 by Shamim</div>
-        <p>Template slicing allows you to divide a monolithic HTML layout into reusable layouts. By using layout functions, you can keep your headers and footers clean and structured.</p>
-        <a href="#" class="btn">Read More</a>
-    </div>
+@section('blog_posts')
+
+    @foreach($posts as $post)
+        <div class="card">
+            @if($post->image)
+                <div class="post-image mb-4">
+                    <img src="{{ asset($post->image) }}" alt="{{ $post->title }}" style="max-width: 100%; height: auto; rounded: 8px;">
+                </div>
+            @endif
+
+            <span class="badge" style="color: #6366f1; font-weight: bold; text-transform: uppercase; font-size: 0.8rem;">{{ $post->category }}</span>
+            <h2>{{ $post->title }}</h2>
+            
+            <div class="date">Posted on {{ $post->created_at->format('F d, Y') }} by Shamim</div>
+            
+            <p>{{ Str::limit($post->content, 150) }}</p>
+            
+            <a href="#" class="btn">Read More</a>
+        </div>
+    @endforeach
 
 @endsection
